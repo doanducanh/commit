@@ -36,7 +36,7 @@ Trước khi tạo branch mới, luôn lấy tất cả commit mới nhất củ
    - `git branch --show-current`
 3. Chọn các file sẽ commit:
    - Chỉ lấy các file liên quan đến công việc vừa làm.
-   - Không lấy `review.md`, `giao-viec.md`, `review-giao-viec.md`, file nháp, file tạm.
+   - Không lấy `review.md`, `giao-viec.md`, `review-giao-viec.md`, `plan.md`, file nháp, file tạm.
    - Không lấy file có thể chứa secret (`.env`, `credentials.json`, `.claude/settings.local.json`...). Nếu người dùng muốn commit những file này thì cảnh báo trước.
 4. Soạn commit message:
    - Viết bằng tiếng Anh, theo phong cách của repo. Nếu repo dùng Conventional Commits thì dùng `fix:`, `feat:`, `refactor:`, `chore:`...
@@ -78,7 +78,7 @@ Chỉ làm bước này khi người dùng đồng ý rõ ràng với bản nhá
 
 ## Không được làm
 
-- **Không bao giờ commit file `review.md`, `giao-viec.md`, `review-giao-viec.md`**, ở bất kỳ thư mục nào. Không stage các file này, không đưa vào danh sách file sẽ commit, và không dùng lệnh nào có thể kéo nó vào commit. Nếu một trong các file này đã nằm trong staging (`git diff --staged --name-only`), chạy `git restore --staged <tên file>` trước khi commit, rồi báo cho người dùng.
+- **Không bao giờ commit file `review.md`, `giao-viec.md`, `review-giao-viec.md`, `plan.md`**, ở bất kỳ thư mục nào. Không stage các file này, không đưa vào danh sách file sẽ commit, và không dùng lệnh nào có thể kéo nó vào commit. Nếu một trong các file này đã nằm trong staging (`git diff --staged --name-only`), chạy `git restore --staged <tên file>` trước khi commit, rồi báo cho người dùng.
 - Không dùng `--no-verify`, `--amend` hay `push --force`, trừ khi người dùng yêu cầu rõ ràng.
 - Nếu pre-commit hook hoặc push bị lỗi: báo lỗi cho người dùng, sửa nguyên nhân, rồi tạo commit mới. Không amend commit cũ.
 - Một lần "OK" chỉ áp dụng cho đúng bản nháp vừa duyệt. Lần commit sau phải soạn và duyệt lại từ đầu.
